@@ -16,8 +16,17 @@ unchanged; this is the frame around them. See
   is set in tracked capitals, and nav links draw an underline in on hover.
 - **Buttons are pills.** The hero pairs the primary button with a ghost one for
   Prices, instead of a text link.
-- **Home hero** layers two small framed photographs over the corners of the main
-  one, and sets _actually_ in italic clay.
+- **Home hero** is a dark, cinematic band: the hero photograph blurred and
+  darkened across the full width, the sharp copy on top at its own size, a thin
+  sans-serif headline with _actually_ in gold italic, and a gold pill button.
+  The header is transparent over it until it scrolls past.
+- **The accent is now antique gold** (`#7f6036` on paper, `#d4b27c` on dark) in
+  place of clay, with a champagne `--gold` for fills on dark grounds. Eyebrows
+  are set in it.
+- **Section titles** are spaced serif capitals; the wordmark is bolder.
+- **Collection cards** carry their title and details on the photograph, over a
+  dark fade, with softly rounded corners.
+- **The footer is black** in both themes.
 - **A marquee** of the package group names runs under the hero. It is
   `aria-hidden` and stops for reduced motion.
 - **The intro photograph** carries a small tag: _Weddings since 2020_, from
@@ -29,15 +38,18 @@ unchanged; this is the frame around them. See
 
 ### Added
 
-- Tokens `--sage`, `--night`, `--night-ink`, `--night-soft`, `--clay-on-night`
-  and `--radius-pill`. Every pairing was measured; the figures are in
+- Tokens `--sage`, `--night`, `--night-ink`, `--night-soft`, `--clay-on-night`,
+  `--gold`, `--gold-light`, `--radius-pill` and `--radius-card`. Every pairing was measured; the figures are in
   `tokens.css`.
 - `tests/e2e/design.spec.js`: slider behaviour with and without script, marquee
-  semantics and reduced motion, hero layers inside the viewport, and the closing
-  band dark in both themes.
+  semantics and reduced motion, the sharp hero photograph never drawn past its
+  own size, card titles on the photograph, the header without script, and the
+  closing band dark in both themes.
 
 ### Fixed
 
+- Without script, a page with a hero kept a transparent header floating white
+  on ivory once you scrolled. It now scrolls away with the hero.
 - `settle()` in the e2e helpers waited for _every_ animation to finish, so an
   infinite one would time it out. It now skips infinite animations only.
 

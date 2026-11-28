@@ -22,11 +22,15 @@
     <div class="grid-3">
       {{#each collections}}
       <a class="card reveal" href="{{href}}">
-        <div class="card__media">{{{coverHtml}}}</div>
-        <h2 class="card__title">{{title}}</h2>
-        <p class="card__meta meta-list">
-          <span>{{kind}}</span><span>{{imageCount}} photographs</span>
-        </p>
+        <div class="card__media">
+          {{{coverHtml}}}
+          <div class="card__overlay">
+            <h2 class="card__title">{{title}}</h2>
+            <p class="card__meta meta-list">
+              <span>{{kind}}</span><span>{{imageCount}} photographs</span>
+            </p>
+          </div>
+        </div>
         <p class="card__excerpt">{{excerpt}}</p>
       </a>
       {{/each}}

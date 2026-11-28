@@ -109,15 +109,18 @@ body:not(.has-hero) .header__cta:hover {
   border-color: var(--clay-deep);
 }
 
+.btn--gold,
 .btn--on-dark {
-  --btn-bg: var(--night-ink);
+  --btn-bg: var(--gold);
   --btn-fg: var(--night);
-  border-color: var(--night-ink);
+  border-color: var(--gold);
+  font-weight: 500;
 }
+.btn--gold:hover,
 .btn--on-dark:hover {
-  --btn-bg: transparent;
-  --btn-fg: var(--night-ink);
-  border-color: var(--night-ink);
+  --btn-bg: var(--gold-light);
+  --btn-fg: var(--night);
+  border-color: var(--gold-light);
 }
 
 .btn--block {
@@ -200,6 +203,13 @@ body:not(.has-hero) .header::before {
   opacity: 0;
 }
 
+/* With no script nothing turns the header solid, so on a hero page it
+   scrolls away with the hero rather than floating, white on ivory, over the
+   rest of the page. */
+html:not(.js) body.has-hero .header {
+  position: absolute;
+}
+
 /* No width here. This element also carries .shell, and setting width:100%
    silently defeated the page gutter — the brand sat flush against the screen
    edge while everything below it was inset. */
@@ -214,7 +224,8 @@ body:not(.has-hero) .header::before {
 .brand {
   font-family: var(--font-display);
   font-size: var(--step-1);
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
   line-height: 1;
@@ -246,7 +257,8 @@ body:not(.has-hero) .header::before {
   font-size: 0.5em;
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  opacity: 0.7;
+  font-weight: 400;
+  color: var(--clay);
   margin-top: 0.3em;
 }
 
@@ -431,43 +443,92 @@ body:not(.has-hero) .header::before {
 }
 
 /* Capped so the photograph is never asked to render much beyond its own
-   pixels, whatever the viewport does. The two smaller frames are layered over
-   its corners and padded with the paper colour, like prints on a table. */
-.hero__art {
-  position: relative;
+   pixels, whatever the viewport does. */
+.hero__figure {
+  margin: 0;
   max-width: 34rem;
   width: 100%;
   margin-inline: auto;
-  padding-inline-end: 16%;
-  padding-block: 6% 8%;
 }
 @media (min-width: 62rem) {
-  .hero__art {
+  .hero__figure {
     margin-inline: auto 0;
   }
 }
-.hero__figure {
-  margin: 0;
-  box-shadow: 0 2rem 3.5rem -2rem rgb(20 17 14 / 0.45);
+
+/* Dark, cinematic variant. The photographs are too small to fill a wide
+   screen sharply, so the full-bleed layer is the hero photograph blurred and
+   darkened, and the sharp copy sits on top at its own size. */
+.hero--dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--night-ink);
+  /* Re-point the accent and text tokens for everything inside. */
+  --clay: var(--clay-on-night);
+  --ink: var(--night-ink);
+  --ink-soft: var(--night-soft);
+  --ink-faint: var(--night-soft);
+  min-height: min(100svh, 62rem);
+  display: grid;
+  align-items: center;
 }
-.hero__layer {
+.hero__backdrop {
   position: absolute;
-  border: 0.45rem solid var(--paper);
-  background: var(--paper);
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(20 17 14 / 0.5);
+  inset: 0;
+  z-index: -1;
 }
-.hero__layer .photo--cover {
-  aspect-ratio: 2 / 3;
+.hero__backdrop .photo {
+  height: 100%;
+  background: none;
 }
-.hero__layer--a {
-  width: 32%;
-  inset-block-start: 0;
-  inset-inline-end: 4%;
+.hero__backdrop img {
+  height: 100%;
+  object-fit: cover;
+  filter: blur(36px) saturate(1.1) brightness(0.42);
+  transform: scale(1.2);
 }
-.hero__layer--b {
-  width: 42%;
-  inset-block-end: 0;
-  inset-inline-end: 0;
+.hero__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(11 10 9 / 0.82),
+    rgb(11 10 9 / 0.35) 60%,
+    rgb(11 10 9 / 0.55)
+  );
+}
+.hero--dark .hero__title {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  max-width: 11ch;
+}
+/* The one word set in the display serif, in champagne gold. Plain colour
+   first; the gradient only where text clipping is supported. */
+.hero--dark .hero__title em {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+  padding-inline-end: 0.06em;
+}
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .hero--dark .hero__title em {
+    background: linear-gradient(100deg, var(--gold-light), var(--gold) 55%, var(--clay-on-night));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.hero--dark .hero__figure {
+  box-shadow: 0 2.5rem 4rem -2rem rgb(0 0 0 / 0.7);
+}
+.hero--dark .hero__figure .photo {
+  background-color: transparent;
 }
 
 /* ── Marquee ───────────────────────────────────────────────────────────
@@ -525,33 +586,55 @@ body:not(.has-hero) .header::before {
 
 /* ── Collection cards ──────────────────────────────────────────────────── */
 
+/* The title sits on the photograph over a dark fade, like a print with its
+   label. The fade is strong enough that white text clears 4.5:1 over even
+   the brightest frame in the set (measured against a white image). */
 .card {
   display: grid;
-  gap: var(--sp-2xs);
+  gap: var(--sp-s);
   align-content: start;
   text-decoration: none;
 }
 .card__media {
-  margin-block-end: var(--sp-2xs);
-}
-.card__media {
+  position: relative;
   overflow: hidden;
+  border-radius: var(--radius-card);
   background: var(--paper-sunk);
 }
 .card__media .photo > img {
   transition: transform var(--dur-slow) var(--ease);
 }
 .card:hover .card__media .photo > img {
-  transform: scale(1.035);
+  transform: scale(1.04);
+}
+.card__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: var(--sp-3xs);
+  padding: var(--sp-2xl) var(--sp-m) var(--sp-m);
+  background: linear-gradient(to top, rgb(8 7 6 / 0.86), rgb(8 7 6 / 0.62) 45%, transparent);
+  color: var(--on-image);
 }
 .card__title {
   font-size: var(--step-2);
+}
+.card__overlay .card__title {
+  color: var(--on-image);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 .card__meta {
   font-size: var(--step--1);
   letter-spacing: var(--tracking-mid);
   text-transform: uppercase;
   color: var(--ink-faint);
+}
+.card__overlay .card__meta {
+  color: var(--on-image);
+  opacity: 0.86;
 }
 
 /* A real character rather than a drawn box. The box left the separator out of
@@ -1021,11 +1104,19 @@ body:not(.has-hero) .header::before {
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
 
+/* Black in both themes. Re-points the tokens so every rule inside follows. */
 .footer {
-  background: var(--paper-sunk);
+  --ink: var(--night-ink);
+  --ink-soft: var(--night-soft);
+  --ink-faint: var(--night-soft);
+  --clay: var(--clay-on-night);
+  --line: rgb(242 236 228 / 0.14);
+  background: var(--night);
+  color: var(--night-ink);
   border-top: 1px solid var(--line);
   padding-block: var(--sp-2xl) var(--sp-l);
 }
+
 .footer__grid {
   display: grid;
   gap: var(--sp-xl);
@@ -1037,6 +1128,9 @@ body:not(.has-hero) .header::before {
 }
 .footer h2 {
   font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .footer__list {
   list-style: none;

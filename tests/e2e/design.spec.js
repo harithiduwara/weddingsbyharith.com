@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-/* The 2026 restyle: layered hero, marquee, testimonial slider, dark band. */
+/* The 2026 restyle: dark hero, marquee, testimonial slider, overlay cards, dark band. */
 
 test('the testimonial slider advances, and the counter follows', async ({ page }) => {
   await page.goto('/');
@@ -48,15 +48,46 @@ test('the marquee stands still for reduced motion', async ({ browser }) => {
   await context.close();
 });
 
-test('the hero layers sit inside the hero frame, never past the gutter', async ({ page }) => {
+test('the sharp hero photograph is never stretched past its own pixels', async ({ page }) => {
   await page.goto('/');
-  const vw = page.viewportSize().width;
-  for (const sel of ['.hero__layer--a', '.hero__layer--b']) {
-    const box = await page.locator(sel).boundingBox();
-    expect(box.x).toBeGreaterThan(0);
-    expect(box.x + box.width).toBeLessThanOrEqual(vw);
-  }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(vw);
+  const img = page.locator('.hero__figure img');
+  await expect(img).toHaveJSProperty('complete', true);
+  const { natural, rendered } = await img.evaluate((el) => ({
+    natural: el.naturalWidth,
+    rendered: el.getBoundingClientRect().width,
+  }));
+  // Never drawn larger than the file itself (in CSS pixels); the blurred
+  // backdrop is the layer that stretches. High-density screens can still ask
+  // for more pixels than the 800 px source has, which only better originals fix.
+  expect(natural, `natural ${natural}px, rendered ${rendered}px`).toBeGreaterThanOrEqual(
+    rendered * 0.98,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize().width,
+  );
+});
+
+test('the blurred hero backdrop is decorative', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero__backdrop img')).toHaveAttribute('alt', '');
+});
+
+test('collection titles sit on the photograph', async ({ page }) => {
+  await page.goto('/portfolio/');
+  const card = page.locator('.card').first();
+  const media = await card.locator('.card__media').boundingBox();
+  const title = await card.locator('.card__title').boundingBox();
+  expect(title.y).toBeGreaterThan(media.y);
+  expect(title.y + title.height).toBeLessThanOrEqual(media.y + media.height);
+});
+
+test('without script the home header scrolls away instead of floating', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  const position = await page.locator('.header').evaluate((el) => getComputedStyle(el).position);
+  expect(position).toBe('absolute');
+  await context.close();
 });
 
 test('the closing band is dark in both themes', async ({ browser }) => {

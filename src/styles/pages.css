@@ -146,8 +146,7 @@ body:not(.has-hero) main {
 .cta-band h2 em {
   color: var(--clay);
 }
-.cta-band p,
-.cta-band .eyebrow {
+.cta-band p {
   color: var(--night-soft);
 }
 .cta-band .link-arrow {

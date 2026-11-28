@@ -3,25 +3,23 @@
   "title": "Home",
   "description": "Documentary wedding photography in Sri Lanka. Over a thousand shoots, photographed as they actually happened, from Galle to the hill country.",
   "bodyClass": "page--home",
+  "hasHero": true,
   "ogImage": "wedding-02"
 }
 -->
-<section class="hero">
+<section class="hero hero--dark">
+  <div class="hero__backdrop">{{{heroBackdropHtml}}}</div>
   <div class="shell hero__grid">
     <div class="hero__body">
-      <p class="eyebrow">Wedding photography · Sri Lanka</p>
+      <p class="eyebrow eyebrow--ruled">Wedding photography · Sri Lanka</p>
       <h1 class="hero__title">The day, as it <em>actually</em> happened.</h1>
       <p class="hero__sub">{{site.description}}</p>
       <p class="cluster">
-        <a class="btn" href="/portfolio/">See the work</a>
-        <a class="btn btn--ghost" href="/packages/">Prices</a>
+        <a class="btn btn--gold" href="/portfolio/">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--on-image" href="/packages/">Prices</a>
       </p>
     </div>
-    <div class="hero__art">
-      <figure class="hero__figure">{{{heroHtml}}}</figure>
-      <div class="hero__layer hero__layer--a">{{{heroLayerAHtml}}}</div>
-      <div class="hero__layer hero__layer--b">{{{heroLayerBHtml}}}</div>
-    </div>
+    <figure class="hero__figure">{{{heroHtml}}}</figure>
   </div>
 </section>
 
@@ -75,11 +73,15 @@
     <div class="grid-3">
       {{#each featured}}
       <a class="card reveal" href="{{href}}">
-        <div class="card__media">{{{coverHtml}}}</div>
-        <h3 class="card__title">{{title}}</h3>
-        <p class="card__meta meta-list">
-          <span>{{kind}}</span><span>{{imageCount}} photographs</span>
-        </p>
+        <div class="card__media">
+          {{{coverHtml}}}
+          <div class="card__overlay">
+            <h3 class="card__title">{{title}}</h3>
+            <p class="card__meta meta-list">
+              <span>{{kind}}</span><span>{{imageCount}} photographs</span>
+            </p>
+          </div>
+        </div>
         <p class="card__excerpt">{{excerpt}}</p>
       </a>
       {{/each}}

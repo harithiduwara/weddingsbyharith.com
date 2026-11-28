@@ -23,21 +23,28 @@
   --line-strong: #cabfae;
 
   /* One accent, used sparingly: links, focus, and the primary action. */
-  --clay: #8f5b39; /* 4.80:1 on --paper-sunk, the binding ground */
-  --clay-deep: #74482c;
-  --clay-wash: #f3e9e0;
+  /* The accent is a deep antique gold. The name stays --clay so every rule
+     that uses it follows without edits. Measured: 5.42:1 on --paper, 4.93:1
+     on --paper-sunk (the binding ground), 4.92:1 on --sage. */
+  --clay: #7f6036;
+  --clay-deep: #6e5430;
+  --clay-wash: #f3ece0;
+  /* Champagne gold for fills and large type on dark grounds only. Dark text
+     on it measures 7.78:1; it is never used for text on paper. */
+  --gold: #c9a66b;
+  --gold-light: #e6c995;
 
   /* Pale sage for testimonial panels: a cool rest beside the warm neutrals.
-     Measured: --ink 15.16:1, --ink-faint 4.72:1, --clay 4.79:1 on it.
-     Dark: --ink 14.12:1, --ink-faint 4.68:1, --clay 6.74:1. */
+     Measured: --ink 15.16:1, --ink-faint 4.72:1, --clay 4.92:1 on it.
+     Dark: --ink 14.12:1, --ink-faint 4.68:1, --clay 8.25:1. */
   --sage: #e8eee9;
   /* Ground for the dark closing band, in both themes. Measured on light /
      dark --night: --night-ink 15.21 / 16.86, --night-soft 7.80 / 8.64,
-     --clay-on-night 7.26 / 8.05. */
+     --clay-on-night 8.89 / 9.85. */
   --night: #1a1714;
   --night-ink: #f2ece4;
   --night-soft: #b3aaa0;
-  --clay-on-night: #d09a72;
+  --clay-on-night: #d4b27c;
 
   --overlay: rgb(20 17 14 / 0.42);
   --overlay-deep: rgb(20 17 14 / 0.66);
@@ -82,6 +89,7 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --radius: 2px;
   --radius-pill: 999px;
+  --radius-card: 6px;
 
   /* Motion — restrained. Nothing bounces at a wedding. */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -107,9 +115,9 @@
        already the stronger of the two — nothing to correct. */
     --line-sunk: #2e2924;
     --line-strong: #453e37;
-    --clay: #d09a72;
-    --clay-deep: #e0b493;
-    --clay-wash: #241d18;
+    --clay: #d4b27c; /* 9.72:1 on dark --paper-sunk */
+    --clay-deep: #e6c995;
+    --clay-wash: #221d15;
     --sage: #1a201c;
     --night: #0b0a09;
     --overlay: rgb(8 7 6 / 0.5);

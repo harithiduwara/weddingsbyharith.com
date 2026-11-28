@@ -39,6 +39,15 @@
   margin-bottom: var(--sp-xl);
 }
 
+/* Section titles are set in spaced serif capitals. */
+.section__head h2 {
+  font-size: var(--step-4);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
 .section__head--center {
   margin-inline: auto;
   text-align: center;

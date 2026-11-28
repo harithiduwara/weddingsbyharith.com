@@ -135,9 +135,12 @@ Notable behaviours:
   it — white-on-image over the hero, dark-on-paper otherwise.
 - **Buttons** are pills (`--radius-pill`). The ghost variant sits beside the
   primary one in the hero.
-- **Home hero** layers two small frames over the corners of the main
-  photograph, each padded in `--paper` like a print on a table. They are sized
-  near their ~410 px sources at 2x, so neither is upscaled.
+- **Home hero** is dark in both themes. The hero photograph is repeated as a
+  blurred, darkened full-bleed backdrop (decorative, same file and `sizes`, so
+  no second download), with the sharp copy on top at its own size.
+- **Collection cards** set the title and details on the photograph over a dark
+  fade.
+- **Footer** is `--night` in both themes and re-points the ink tokens locally.
 - **Marquee** under the hero repeats the package group names. It is decorative,
   `aria-hidden`, and stands still under reduced motion.
 - **Testimonial slider.** The rail is a scroll-snapping row that works with no
